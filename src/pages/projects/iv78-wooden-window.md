@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/Entry.astro
-title: IV78 WOODEN WINDOW
+title: IV78 Wooden Window
 date: 2026-12-01
 category: CAD
 description: |-
