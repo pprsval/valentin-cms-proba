@@ -1,13 +1,13 @@
 ---
 layout: ../../layouts/Entry.astro
-title: IV78 WOODEN WINDOW
+title: IV78 Wooden Window
 date: 2026-12-01
 category: CAD
 description: |-
   Independent CAD study of a doublesash wooden window, with a
   profiled timber frame, triple glazing
   and simplified opening hardware.
-cover: ../../uploads/slide1.png
+cover: ../../uploads/slide8.png
 ---
 A structured assembly hierarchyconnects the timber profiles, glazing, seals and hardware.
 
