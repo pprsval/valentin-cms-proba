@@ -7,7 +7,7 @@ description: |-
   Independent CAD study of a doublesash wooden window, with a
   profiled timber frame, triple glazing
   and simplified opening hardware.
-cover: ../../uploads/slide1.png
+cover: ../../uploads/slide8.png
 ---
 A structured assembly hierarchyconnects the timber profiles, glazing, seals and hardware.
 
