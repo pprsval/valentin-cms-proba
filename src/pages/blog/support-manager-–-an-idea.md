@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/Entry.astro
-title: Support Manager – An Idea
+title: Support Manager – An Idea (AutoCAD Plant 3D Plugin)
 date: 2026-12-03
 category: Automation
 description: "What I found particularly fascinating was that when we started
