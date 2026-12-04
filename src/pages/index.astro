@@ -1,33 +1,28 @@
 ---
 import Header from '../layouts/Header.astro';
+import SeoHead from '../layouts/SeoHead.astro';
+import { projects, articles } from '../lib/content.js';
+import { entryAsset, publicAsset, publicPath } from '../lib/site.mjs';
 import '../styles/typography.css';
 import home from '../../homepage.json';
 const subtitle = home.subtitle?.trim();
-const portrait = home.portrait?.replace(/^(?:\.\.\/)*\/?uploads\//, './uploads/');
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const modules = import.meta.glob('./{projects,blog}/*.md', { eager: true });
-const entries = Object.entries(modules).map(([path, page]) => {
-  const href = path.replace(/\.md$/, '/');
-  const data = page.frontmatter;
-  const base = 'https://portfolio.invalid/';
-  const cover = data.cover && new URL(data.cover, new URL(href, base));
-  return {
-    ...data, href,
-    cover: cover?.origin === 'https://portfolio.invalid' ? '.' + cover.pathname : cover?.href,
-  };
-});
+const portrait = publicAsset(home.portrait);
+const englishArticles = articles().filter(article => article.language === 'en');
+const entries = {
+  project: projects(),
+  article: englishArticles.filter(article => article.source === 'legacy'),
+  bilingualArticle: englishArticles.filter(article => article.source === 'bilingual'),
+};
 const defaults = [{type:'project', slug:'urban-k1'}, {type:'project', slug:'sample-plate'}];
 const featured = (home.featured ?? defaults).flatMap(selection => {
-  const folder = {project: 'projects', article: 'blog'}[selection.type];
-  const entry = entries.find(item => item.href === `./${folder}/${selection.slug}/`);
-  return entry ? [entry] : [];
+  const entry = entries[selection.type]?.find(item => item.slug === selection.slug);
+  return entry ? [{ ...entry, image: entryAsset(entry.cover, entry.path), type: selection.type }] : [];
 });
 ---
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="robots" content="noindex"/><title>Home — Valentin Peres</title>
+  <SeoHead path="/" title="Home" kind="home" />
 </head>
 <body>
   <Header />
@@ -42,16 +37,16 @@ const featured = (home.featured ?? defaults).flatMap(selection => {
           <p>{home.description}</p>
           <a class="cta" href="#works">Explore highlights</a>
         </div>
-        {portrait && <img class="portrait" src={portrait} alt="Valentin Peres" width="307" height="364" fetchpriority="high"/>}
+        {portrait && <img class="portrait" src={portrait} alt={home.portraitAlt ?? 'Valentin Peres'} width="307" height="364" fetchpriority="high"/>}
       </div>
     </section>
     <section class="featured" id="works" aria-labelledby="works-heading">
     <h2 id="works-heading">Selected Work &amp; Writing</h2>
     <div class="gallery">
       {featured.map((project, index) =>
-        <a class="project" href={project.href}>
-          <figure>{project.cover ? <img src={project.cover} alt="" loading={index < 2 ? 'eager' : 'lazy'}/> : <div class="text-cover">{project.description || project.title}</div>}
-            <figcaption><h3>{project.title}</h3><span>{project.href.startsWith('./blog/') ? 'Article' : 'Project'}</span></figcaption>
+        <a class="project" href={publicPath(project.path)}>
+          <figure>{project.image ? <img src={project.image} alt={project.coverAlt || ''} loading={index < 2 ? 'eager' : 'lazy'}/> : <div class="text-cover">{project.description || project.title}</div>}
+            <figcaption><h3>{project.title}</h3><span>{project.type === 'project' ? 'Project' : 'Article'}</span></figcaption>
           </figure>
         </a>
       )}

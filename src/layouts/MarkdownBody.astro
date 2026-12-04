@@ -1,0 +1,13 @@
+---
+import { markdownToHtml } from 'satteri';
+import { satteriHeadingIdsPlugin } from '@astrojs/markdown-satteri';
+import { markdownPlugins } from '../lib/markdown.mjs';
+const { body } = Astro.props;
+const { html } = await markdownToHtml(body, {
+  features: { gfm: true, smartPunctuation: true },
+  mdastPlugins: markdownPlugins,
+  hastPlugins: [satteriHeadingIdsPlugin()],
+  data: { astro: { headings: [] } },
+});
+---
+<Fragment set:html={html}/>

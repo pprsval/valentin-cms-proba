@@ -1,20 +1,12 @@
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
-
-const base = process.env.GITHUB_ACTIONS ? '/valentin-cms-proba' : '/';
-const uploadPrefix = '../../uploads/';
-
-function resolveUpload(node) {
-  if (node.url.startsWith(uploadPrefix)) {
-    return { ...node, url: base.replace(/\/$/, '') + '/uploads/' + node.url.slice(uploadPrefix.length) };
-  }
-}
+import { deploymentBase, website } from './src/lib/site.mjs';
+import { markdownPlugins } from './src/lib/markdown.mjs';
 
 export default defineConfig({
-  base,
+  site: website.origin,
+  base: deploymentBase || '/',
   markdown: {
-    processor: satteri({
-      mdastPlugins: [{ name: 'cms-uploads', image: resolveUpload, definition: resolveUpload }],
-    }),
+    processor: satteri({ mdastPlugins: markdownPlugins }),
   },
 });
