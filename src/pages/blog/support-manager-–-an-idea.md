@@ -6,7 +6,7 @@ category: Automation
 description: "What I found particularly fascinating was that when we started
   developing something beyond LISP routines—the Support Manager—we worked
   together like research partners. "
-cover: ../../uploads/2.-oldal.svg
+cover: ../../uploads/ph.svg
 ---
 I started using AI to create simple LISP macros, and I must admit that I was genuinely surprised when I discovered the power of this technology. Without any programming background, I simply explained what kind of tool I needed—for example, a small LISP routine that draws circles according to predefined rules, or a Find and Replace tool for layer names. It created these and several other similar tools at my request. I later learned that this approach is called vibe coding.
 
