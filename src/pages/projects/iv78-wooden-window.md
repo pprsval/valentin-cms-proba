@@ -45,7 +45,7 @@ gallery:
   - image: ../../uploads/slide13.jpg
     alt: Final
     caption: Final
-  - image: ../../uploads/slide14.jpg
+  - image: ../../uploads/slide-14.png
     alt: Reference and Disclaimer
     caption: Reference and Disclaimer
 pdf: ../../uploads/iv78_wooden_window_portfolio.pdf
