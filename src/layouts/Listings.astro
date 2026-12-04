@@ -1,0 +1,38 @@
+---
+import Section from './Section.astro';
+import { articles, projects, publicationDate, sortEntries } from '../lib/content.js';
+import { publicPath, entryAsset } from '../lib/site.mjs';
+const { page, portfolio = false } = Astro.props;
+const entries = sortEntries(portfolio ? projects() : articles().filter(item => item.language === page.language));
+---
+<Section {...page} showLanguages={!portfolio}>
+  {portfolio && page.description && <p class="portfolio-intro">{page.description}</p>}
+  {!portfolio && entries.length === 0 && <p>{page.language === 'hu' ? 'Még nincsenek magyar bejegyzések.' : 'There are no English posts yet.'}</p>}
+  <div class:list={['entries', { projects: portfolio }]}>
+    {entries.map(item => {
+      const image = entryAsset(item.cover, item.path);
+      const date = publicationDate(item.date);
+      return <a href={publicPath(item.path)} class:list={{ thumbnail: !portfolio && !!image }}>
+        {image && <img src={image} alt={item.coverAlt || ''} loading="lazy"/>}
+        <div>
+          <small>{item.category}{item.category && date && ' · '}{date && <time datetime={date}>{date}</time>}</small>
+          <h2>{item.title}</h2>
+          {item.description && <p>{item.description}</p>}
+        </div>
+      </a>;
+    })}
+  </div>
+</Section>
+<style>.portfolio-intro{max-width:72ch;margin:0 0 clamp(2rem,4vw,4rem);font-size:clamp(1rem,1.2vw,1.125rem);line-height:1.5}.entries{display:grid;gap:2.5rem}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.entries a{border-top:1px solid #9c9d94;padding-top:1rem;text-decoration:none;color:inherit}.entries a:hover h2{text-decoration:underline}img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#eae7e0}h2{margin:.3rem 0;font-size:1.35rem;font-weight:500}.entries p{font-size:.9375rem;max-width:60ch;margin:.3rem 0}small{color:#535750}@media(max-width:640px){.projects{grid-template-columns:1fr}}
+  .entries .thumbnail {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .thumbnail img { display: block; width: 240px; height: 160px; }
+  @media (max-width: 640px) {
+    .entries .thumbnail { grid-template-columns: 1fr; gap: .75rem; }
+    .thumbnail img { width: min(100%, 240px); height: auto; }
+  }
+</style>

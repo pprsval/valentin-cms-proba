@@ -1,0 +1,32 @@
+---
+import About from '../layouts/About.astro';
+import Entry from '../layouts/Entry.astro';
+import Listings from '../layouts/Listings.astro';
+import MarkdownBody from '../layouts/MarkdownBody.astro';
+import { aboutPages, articles, listing } from '../lib/content.js';
+
+export function getStaticPaths() {
+  const portfolio = listing('en', 'portfolio');
+  const routes = [
+    { path: portfolio.path, props: { kind: 'listing', page: portfolio, portfolio: true } },
+    ...['en', 'hu'].map(language => {
+      const page = listing(language);
+      return { path: page.path, props: { kind: 'listing', page } };
+    }),
+  ];
+  const about = aboutPages().hu;
+  if (about) routes.push({ path: about.path, props: { kind: 'about', page: about } });
+  for (const article of articles()) {
+    if (article.source === 'bilingual' || article.language === 'hu') {
+      routes.push({ path: article.path, props: { kind: 'article', page: article } });
+    }
+  }
+  return routes.map(({ path, props }) => ({ params: { page: path.slice(1, -1) }, props }));
+}
+
+const { kind, page, portfolio } = Astro.props;
+const { Content } = page;
+---
+{kind === 'listing' && <Listings {page} {portfolio} />}
+{kind === 'about' && <About language="hu"><Content /></About>}
+{kind === 'article' && <Entry article={page}>{Content ? <Content /> : <MarkdownBody body={page.body} />}</Entry>}

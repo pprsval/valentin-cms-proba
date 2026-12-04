@@ -18,6 +18,18 @@ collections:
       - {name: category, label: Kategória, widget: select, options: [CAD, Piping, Documentation, Automation]}
       - {name: description, label: Bevezető, widget: text}
       - {name: cover, label: Borítókép, widget: image, required: false}
+      - {name: coverAlt, label: Borítókép alternatív szövege, widget: string, required: false}
+      - &entry_seo
+        name: seo
+        label: SEO Settings
+        widget: object
+        collapsed: true
+        required: false
+        fields: &seo_fields
+          - {name: title, label: SEO Title, widget: string, required: false}
+          - {name: description, label: Meta Description, widget: text, required: false}
+          - {name: image, label: Social Share Image, widget: image, required: false}
+          - {name: indexing, label: Search Engine Indexing, widget: boolean, default: true, required: false}
       - {name: body, label: Szöveg, widget: markdown}
       - name: gallery
         label: Galéria
@@ -29,10 +41,78 @@ collections:
           - {name: alt, label: Képleírás, widget: string}
           - {name: caption, label: Képaláírás, widget: string}
       - {name: pdf, label: PDF, widget: file, required: false, media_library: {config: {multiple: false}}}
-  - name: blog
-    label: Angol cikkek
-    folder: src/pages/blog
+  - name: bilingual_blog
+    label: Blog
+    folder: src/content/blog
     create: true
+    identifier_field: slug
+    slug: '{{slug}}'
+    extension: json
+    format: json
+    preview_path: 'blog/'
+    summary: '{{fields.slug}}'
+    fields:
+      - name: slug
+        label: URL slug
+        widget: string
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Kisbetű, szám és kötőjel használható.']
+        hint: A fájlnév határozza meg a közzétett URL-t. Új cikknél válassz egyedi azonosítót.
+      - name: general
+        label: General Information
+        widget: object
+        fields:
+          - {name: date, label: Publication Date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD}
+          - {name: category, label: Category, widget: select, options: [CAD, Piping, Documentation, Automation]}
+      - name: hu
+        label: Magyar szöveg
+        widget: object
+        collapsed: false
+        required: false
+        hint: A magyar változat akkor jelenik meg, ha a címet és a tartalmat is kitöltöd.
+        fields:
+          - {name: title, label: Magyar cím, widget: string, required: false}
+          - {name: description, label: Magyar leírás, widget: text, required: false}
+          - {name: body, label: Magyar törzsszöveg, widget: markdown, required: false}
+          - *entry_seo
+      - name: en
+        label: Angol fordítás
+        widget: object
+        collapsed: true
+        required: false
+        hint: A fordítást később is hozzáadhatod. Az angol változat a cím és a törzsszöveg kitöltése után jelenik meg.
+        fields:
+          - {name: title, label: Angol cím, widget: string, required: false}
+          - {name: description, label: Angol leírás, widget: text, required: false}
+          - {name: body, label: Angol törzsszöveg, widget: markdown, required: false}
+          - *entry_seo
+      - name: media
+        label: Media
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - {name: cover, label: Cover Image, widget: image, required: false}
+          - {name: coverAlt, label: Cover Image Alt Text, widget: string, required: false}
+  - name: hu
+    label: Korábbi magyar cikkek
+    folder: src/pages/hu
+    create: false
+    preview_path: 'hu/blog/{{slug}}/'
+    fields:
+      - {name: layout, widget: hidden, default: ../../layouts/Entry.astro}
+      - {name: title, label: Cím, widget: string}
+      - {name: date, label: Dátum, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD}
+      - {name: category, label: Kategória, widget: select, options: [CAD, Piping, Documentation, Automation]}
+      - {name: description, label: Bevezető, widget: text}
+      - {name: cover, label: Borítókép, widget: image, required: false}
+      - {name: coverAlt, label: Borítókép alternatív szövege, widget: string, required: false}
+      - *entry_seo
+      - {name: body, label: Szöveg, widget: markdown}
+      - {name: original, label: Kapcsolódó angol cikk, widget: relation, collection: blog, search_fields: [title], display_fields: [title], value_field: "{{slug}}"}
+  - name: blog
+    label: Korábbi angol cikkek
+    folder: src/pages/blog
+    create: false
     preview_path: 'blog/{{slug}}/'
     fields:
       - {name: layout, widget: hidden, default: ../../layouts/Entry.astro}
@@ -41,21 +121,9 @@ collections:
       - {name: category, label: Kategória, widget: select, options: [CAD, Piping, Documentation, Automation]}
       - {name: description, label: Bevezető, widget: text}
       - {name: cover, label: Borítókép, widget: image, required: false}
+      - {name: coverAlt, label: Borítókép alternatív szövege, widget: string, required: false}
+      - *entry_seo
       - {name: body, label: Szöveg, widget: markdown}
-  - name: hu
-    label: Magyar fordítások
-    folder: src/pages/hu
-    create: true
-    preview_path: 'hu/{{slug}}/'
-    fields:
-      - {name: layout, widget: hidden, default: ../../layouts/Entry.astro}
-      - {name: title, label: Cím, widget: string}
-      - {name: date, label: Dátum, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD}
-      - {name: category, label: Kategória, widget: select, options: [CAD, Piping, Documentation, Automation]}
-      - {name: description, label: Bevezető, widget: text}
-      - {name: cover, label: Borítókép, widget: image, required: false}
-      - {name: body, label: Szöveg, widget: markdown}
-      - {name: original, label: Angol eredeti, widget: relation, collection: blog, search_fields: [title], display_fields: [title], value_field: "{{slug}}"}
 
   - name: settings
     label: Oldalbeállítások
@@ -70,6 +138,7 @@ collections:
           - {name: subtitle, label: Alcím, widget: string, required: false}
           - {name: description, label: Bemutatkozás, widget: text}
           - {name: portrait, label: Portré, widget: image, required: false}
+          - {name: portraitAlt, label: Portré alternatív szövege, widget: string, required: false}
           - {name: works, label: A Portfolio oldal bevezetője, widget: text}
           - name: featured
             label: Kiemelt tartalmak
@@ -87,12 +156,17 @@ collections:
                 fields:
                   - {name: slug, label: Projekt címe, widget: relation, collection: projects, search_fields: [title], display_fields: [title], value_field: '{{slug}}'}
               - name: article
-                label: Blogcikk
+                label: Korábbi blogcikk
                 widget: object
                 fields:
                   - {name: slug, label: Cikk címe, widget: relation, collection: blog, search_fields: [title], display_fields: [title], value_field: '{{slug}}'}
+              - name: bilingualArticle
+                label: Blogcikk (angol változat)
+                widget: object
+                fields:
+                  - {name: slug, label: Cikk, widget: relation, collection: bilingual_blog, search_fields: [slug, en.title], display_fields: [en.title, slug], value_field: '{{slug}}'}
       - name: about
-        label: About – bemutatkozás és CV
+        label: About – English
         file: src/pages/about.md
         preview_path: about/
         fields:
@@ -100,3 +174,39 @@ collections:
           - {name: title, label: Cím, widget: string}
           - {name: body, label: Bemutatkozás, widget: markdown}
           - {name: cv, label: Önéletrajz (PDF), widget: file, required: false, accept: .pdf, media_library: {config: {multiple: false}}}
+          - *entry_seo
+      - name: about_hu
+        label: About – Magyar
+        file: src/content/about-hu.md
+        preview_path: hu/about/
+        fields:
+          - {name: title, label: Hungarian Title, widget: string, required: false}
+          - {name: body, label: Hungarian Content, widget: markdown, required: false}
+          - {name: cv, label: Önéletrajz (PDF), widget: file, required: false, accept: .pdf, media_library: {config: {multiple: false}}}
+          - *entry_seo
+      - name: website_seo
+        label: Website SEO
+        file: seo.json
+        format: json
+        preview_path: /
+        fields:
+          - {name: title, label: Website Title, widget: string}
+          - {name: description, label: Website Description, widget: text}
+          - {name: author, label: Author, widget: string}
+          - {name: image, label: Default Social Share Image, widget: image, required: false}
+          - name: websiteUrl
+            label: Website URL
+            widget: string
+            pattern: ['^https?://[^\s]+$', 'Teljes HTTP(S) URL-t adj meg.']
+            hint: Az éles weboldal teljes kezdőcíme, GitHub Pages esetén az alkönyvtárral együtt.
+          - {name: defaultLanguage, label: Default Language, widget: select, options: [{label: English, value: en}, {label: Magyar, value: hu}], default: en}
+          - {name: googleVerification, label: Google Search Console Verification Code, widget: string, required: false}
+      - name: page_seo
+        label: Portfolio és Blog – SEO
+        file: page-seo.json
+        format: json
+        preview_path: portfolio/
+        fields:
+          - {name: portfolio, label: 'Portfolio – SEO Settings', widget: object, collapsed: true, required: false, fields: *seo_fields}
+          - {name: blogEn, label: 'Blog EN – SEO Settings', widget: object, collapsed: true, required: false, fields: *seo_fields}
+          - {name: blogHu, label: 'Blog HU – SEO Settings', widget: object, collapsed: true, required: false, fields: *seo_fields}

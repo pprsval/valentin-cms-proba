@@ -1,0 +1,23 @@
+<script>
+  const key = `portfolio-language:${import.meta.env.BASE_URL}`;
+
+  try {
+    if (localStorage.getItem(key) === 'hu') {
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-hu-href]:not([aria-current="page"])')) {
+        if (link.dataset.huHref) link.href = link.dataset.huHref;
+      }
+    }
+  } catch {
+    // Language links also work when storage is disabled.
+  }
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-reader-language]')) {
+    link.addEventListener('click', () => {
+      try {
+        localStorage.setItem(key, link.dataset.readerLanguage ?? 'en');
+      } catch {
+        // The link still follows its static URL.
+      }
+    });
+  }
+</script>

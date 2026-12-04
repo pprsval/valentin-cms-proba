@@ -1,40 +1,61 @@
 ---
+import SeoHead from './SeoHead.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import LanguagePreference from './LanguagePreference.astro';
+import { aboutPages, articles, blogPaths, publicationDate } from '../lib/content.js';
+import { publicAsset, publicPath } from '../lib/site.mjs';
 import '../styles/typography.css';
-const { frontmatter: entry } = Astro.props;
-const {title, cover, description, category, gallery = [], pdf} = entry;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const isProject = Astro.url.pathname.includes('/projects/');
-const posts = import.meta.glob('../pages/hu/*.md', { eager: true });
-const slug = Astro.url.pathname.split('/').filter(Boolean).at(-1);
-const translation = Astro.url.pathname.includes('/blog/') &&
-  Object.entries(posts).find(([, post]) => post.frontmatter.original === slug)?.[0].split('/').at(-1).replace(/\.md$/, '');
-const date = entry.date instanceof Date ? entry.date.toISOString().slice(0, 10) : String(entry.date ?? '').slice(0, 10);
+const route = Astro.url.pathname.slice(base.length).replace(/\/?$/, '/');
+const isProject = route.startsWith('/projects/');
+const slug = route.split('/').filter(Boolean).at(-1);
+const legacyAlias = !isProject && route.startsWith('/hu/') && !route.startsWith(blogPaths.hu);
+const article = Astro.props.article ?? (!isProject && articles().find(item =>
+  item.source === 'legacy' && (legacyAlias ? item.language === 'hu' && item.slug === slug : item.path === route)));
+const entry = article || Astro.props.frontmatter;
+const { title, cover, coverAlt = '', description, category, gallery = [], pdf, seo, variants } = entry;
+const language = entry.language ?? (route.startsWith('/hu/') ? 'hu' : 'en');
+const path = entry.path ?? route;
+const date = publicationDate(entry.date);
+const coverSource = publicAsset(cover);
+const breadcrumbs = [
+  { title: 'Home', path: '/' },
+  isProject ? { title: 'Portfolio', path: '/portfolio/' } : { title: 'Blog', path: blogPaths[language] },
+];
+const alternateAbout = aboutPages().hu?.path;
 ---
 <!doctype html>
-<html lang={entry.original ? 'hu' : 'en'}>
-<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>{title} — Valentin Peres</title><meta name="robots" content="noindex"/></head>
+<html lang={language}>
+<head><SeoHead {title} {path} {language} {cover} {coverAlt} {date} {breadcrumbs}
+  description={description || entry.excerpt} variants={legacyAlias ? undefined : variants} alternatesIndexed={entry.alternatesIndexed}
+  seo={legacyAlias ? { ...seo, indexing: false } : seo} kind={isProject ? 'project' : 'article'} /></head>
 <body class:list={[{project:isProject, 'blog-entry':!isProject}]}>
 <header class="masthead">
-  <nav aria-label="Main navigation">{['Home', 'Portfolio', 'Blog', 'About'].map(label => <a aria-current={label === (isProject ? 'Portfolio' : 'Blog') ? 'location' : undefined} href={label === 'Home' ? base+'/' : base+'/'+label.toLowerCase()+'/'}>{label}</a>)}</nav>
+  <nav aria-label="Main navigation" lang="en">{['Home', 'Portfolio', 'Blog', 'About'].map(label => (
+    <a aria-current={label === (isProject ? 'Portfolio' : 'Blog') ? 'location' : undefined}
+      href={publicPath(label === 'Home' ? '/' : label === 'Blog' ? blogPaths[language] : `/${label.toLowerCase()}/`)}
+      data-hu-href={label === 'Blog' ? publicPath(blogPaths.hu) : label === 'About' && alternateAbout ? publicPath(alternateAbout) : undefined}>{label}</a>
+  ))}</nav>
   <a class="brand" href={base+'/'}>Valentin Peres</a>
 </header>
+<LanguagePreference />
 <main>
   <div class="intro">
     <div>
-      <h1>{title}</h1>
+      {!isProject && variants?.en && variants?.hu ? (
+        <div class="entry-heading"><h1>{title}</h1><LanguageSwitch {language} {variants} /></div>
+      ) : <h1>{title}</h1>}
       <p class="meta">{category}{category && date && ' · '}<time datetime={date}>{date}</time></p>
     </div>
     {description && <p class="description">{description}</p>}
   </div>
-  {cover && (isProject ? <a class="zoom cover-link" href={cover} aria-label="Open project cover"><img class="cover" src={cover} alt=""/></a> : <img class="cover" src={cover} alt=""/>)}
+  {coverSource && (isProject ? <a class="zoom cover-link" href={coverSource} aria-label={coverAlt || 'Open project cover'}><img class="cover" src={coverSource} alt={coverAlt}/></a> : <img class="cover" src={coverSource} alt={coverAlt}/>)}
   <div class="copy">
-    {translation && <p><a href={base+'/hu/'+translation+'/'}>Read in Hungarian</a></p>}
-    {entry.original && <p><a href={base+'/blog/'+entry.original+'/'}>English version</a></p>}
     <slot/>
   </div>
   {gallery.length > 0 && <div class="gallery">{gallery.map((item, index) =>
-    <figure><a class="zoom" href={item.image} aria-label={`Open image ${index + 1}: ${item.caption || item.alt || title}`}><img src={item.image} alt={item.alt || ''} loading="lazy"/></a>{item.caption && <figcaption>{item.caption}</figcaption>}</figure>)}</div>}
-  {pdf && <p class="downloads"><a href={pdf}>Download PDF</a></p>}
+    <figure><a class="zoom" href={publicAsset(item.image)} aria-label={`Open image ${index + 1}: ${item.caption || item.alt || title}`}><img src={publicAsset(item.image)} alt={item.alt || ''} loading="lazy"/></a>{item.caption && <figcaption>{item.caption}</figcaption>}</figure>)}</div>}
+  {pdf && <p class="downloads"><a href={publicAsset(pdf)}>Download PDF</a></p>}
   {isProject && <footer><a href={base+'/portfolio/'}>Back to portfolio</a></footer>}
   {isProject && (cover || gallery.length > 0) && <dialog id="viewer" aria-label="Project images">
     <div class="viewer-bar"><span id="position" aria-live="polite"></span><button type="button" id="dismiss" autofocus>Close ×</button></div>
@@ -79,6 +100,10 @@ const date = entry.date instanceof Date ? entry.date.toISOString().slice(0, 10) 
   }
 </script>
 <footer class="contact"><a href="mailto:valentin.cad@proton.me">valentin.cad@proton.me</a></footer></body></html>
+<style>
+.entry-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.entry-heading h1{min-width:0;overflow-wrap:anywhere}
+</style>
 <style is:global>
 *{box-sizing:border-box}
 body{margin:0;background:#faf7f1;color:#292d2b;font-size:1.1rem;line-height:1.6}

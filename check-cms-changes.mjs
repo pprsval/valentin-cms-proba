@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' });
 const [mode, base, head] = process.argv.slice(2);
-const allowed = /^(?:homepage\.json|src\/pages\/about\.md|src\/pages\/(?:blog|projects|hu)\/[^/]+\.md|public\/uploads\/.+)$/;
+const allowed = /^(?:(?:homepage|seo|page-seo)\.json|src\/pages\/about\.md|src\/pages\/(?:blog|projects|hu)\/[^/]+\.md|src\/content\/about-hu\.md|src\/content\/blog\/[^/]+\.json|public\/uploads\/.+)$/;
 
 function changedCode(from, to) {
   return git('diff', '--no-renames', '--name-only', '-z', from, to)
