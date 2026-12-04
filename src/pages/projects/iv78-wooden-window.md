@@ -50,7 +50,7 @@ gallery:
     caption: Reference and Disclaimer
 pdf: ../../uploads/iv78_wooden_window_portfolio.pdf
 ---
-A structured assembly hierarchyconnects the timber profiles, glazing, seals and hardware.
+A structured assembly hierarchy connects the timber profiles, glazing, seals and hardware.
 
 01  Wooden window frame
 
@@ -66,15 +66,15 @@ A structured assembly hierarchyconnects the timber profiles, glazing, seals and 
 
 The timber frame includes acentral mullion and profiled members. The upper corners feature modelled tenongeometry; other connections are simplified.
 
-The two opening sashes use linkedassembly dimensions. Separate glazing beads and gasket components make theassembly structure and material quantities easier to document. Sash cornerjoinery is simplified.
+The two opening sashes use linked assembly dimensions. Separate glazing beads and gasket components make theassembly structure and material quantities easier to document. Sash corner joinery is simplified.
 
-The model includes tripleglazing, spacer rings, glazing beads and continuous gasket paths. The sealingand glazing details are modelled for assembly representation.
+The model includes triple glazing, spacer rings, glazing beads and continuous gasket paths. The sealing and glazing details are modelled for assembly representation.
 
-Simplified hinge and handleassemblies represent the swing-opening configuration. Tilt operation andproduction hardware details are outside the scope of this study.
+Simplified hinge and handle assemblies represent the swing-opening configuration. Tilt operation and production hardware details are outside the scope of this study.
 
 A central master part drives thewindow width and height; linked profiles and subassemblies adapt to the reviseddimensions.
 
-Part numbers, descriptions,quantities and key model dimensions support structured documentation.
+Part numbers, descriptions, quantities and key model dimensions support structured documentation.
 
 * Technical reference: [Timber Window Systems – Technical Drawings & Specifications](https://www.neuffer.de/en/downloads.php?)
 * Project Documentation (PDF), available at the bottom of this page.
