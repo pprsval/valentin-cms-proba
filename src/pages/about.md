@@ -19,4 +19,4 @@ My world is defined by active creation and what I call *grounded creativity*. By
 
 I tend to immerse myself in my work and often find myself thinking: why talk when you can create?
 
-This website is intended to balance that attitude. It is a place where I can share my \[work] and \[thoughts], open up to others, and connect with people not only through creation but also through communication.
+This website is intended to balance that attitude. It is a place where I can share my [[work](https://pprsval.github.io/valentin-cms-proba/portfolio/)] and [[thoughts](https://pprsval.github.io/valentin-cms-proba/blog/)], open up to others, and connect with people.
