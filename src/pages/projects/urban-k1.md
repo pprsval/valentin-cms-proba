@@ -46,7 +46,7 @@ pdf: ../../uploads/urban_k1_interactive_kiosk.pdf
 
 A touchscreen self-service and information kiosk constructed from 3, 4, and 8 mm painted sheet metal components.
 
-The design combines minimalist aesthetics with a robust, timeless construction, optimized for ease of assembly. Developed in Autodesk Inventor, the project brings together technical design, documentation, and product visualization.
+The design combines minimalist aesthetics with a robust, timeless construction, optimized for ease of assembly. The project brings together technical design, documentation, and product visualization.
 
 **Project scope:**
 
