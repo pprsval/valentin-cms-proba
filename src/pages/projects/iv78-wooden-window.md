@@ -76,6 +76,5 @@ A central master part drives thewindow width and height; linked profiles and sub
 
 Part numbers, descriptions,quantities and key model dimensions support structured documentation.
 
-
-
-Technical reference: [Timber Window Systems – Technical Drawings & Specifications](https://www.neuffer.de/en/downloads.php?)
+* Technical reference: [Timber Window Systems – Technical Drawings & Specifications](https://www.neuffer.de/en/downloads.php?)
+* Project Documentation (PDF), available at the bottom of this page.
