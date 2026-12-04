@@ -11,7 +11,7 @@ A terepen töltött évek gyakorlatias szemléletet alakítottak ki bennem, a ra
 
 Az én világomat a tevékeny alkotás és az általam reálkreativitásnak nevezett szemlélet jellemzi. Olyan alkotói tevékenységet értek ez alatt, amelynek eredménye értelmes, érthető, hasznos és szép. Nem fontossági sorrendben – mindegyik az első helyen áll.
 
-Erről az oldalról
+### Erről az oldalról
 
 Hajlamos vagyok belefeledkezni a munkába, és gyakran gondolom úgy: minek beszélni, amikor csinálni is lehet?
 
