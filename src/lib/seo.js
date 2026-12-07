@@ -7,7 +7,7 @@ const schema = { '@context': 'https://schema.org' };
 export function metadata({ path, title, metaTitle, description, cover, coverAlt, seo, language = 'en', variants, alternatesIndexed, kind, date, breadcrumbs }) {
   const canonical = canonicalUrl(path);
   const pageTitle = text(seo?.title) || (kind === 'home' ? site.title : `${text(metaTitle || title)} — ${site.author}`);
-  const pageDescription = text(seo?.description) || text(description) || site.description;
+  const pageDescription = text(seo?.description) || text(description) || (language === 'hu' && text(title)) || site.description;
   const selectedImage = text(seo?.image) || text(cover) || site.image;
   const image = absoluteImage(selectedImage, path) || absoluteImage(cover, path) || absoluteImage(site.image, '/');
   const imageAlt = image && image === absoluteImage(cover, path) ? text(coverAlt) : '';

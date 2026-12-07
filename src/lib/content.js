@@ -4,8 +4,8 @@ import pageSeo from '../../page-seo.json';
 import home from '../../homepage.json';
 import { text } from './site.mjs';
 
-const projectFiles = import.meta.glob('../pages/projects/*.md', { eager: true, import: 'frontmatter' });
-const englishFiles = import.meta.glob('../pages/blog/*.md', { eager: true, import: 'frontmatter' });
+const projectFiles = import.meta.glob('../pages/projects/*.md', { eager: true });
+const englishFiles = import.meta.glob('../pages/blog/*.md', { eager: true });
 const hungarianFiles = import.meta.glob('../pages/hu/*.md', { eager: true });
 const bilingualFiles = import.meta.glob('../content/blog/*.json', { eager: true, import: 'default' });
 const fileSlug = file => file.split('/').at(-1).replace(/\.[^.]+$/, '');
@@ -29,7 +29,7 @@ export function listing(language, kind = 'blog') {
 
 const bothIndexable = (en, hu) => en?.indexing !== false && hu?.indexing !== false;
 
-function articleExcerpt(body) {
+function contentExcerpt(body) {
   const paragraph = body.split(/\r?\n\s*\r?\n/).map(part => part.trim())
     .find(part => part && !/^(?:#|!\[|```|<)/.test(part));
   const clean = text(paragraph?.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_~`]/g, ''));
@@ -37,15 +37,17 @@ function articleExcerpt(body) {
 }
 
 export function projects() {
-  return Object.entries(projectFiles).map(([file, data]) => ({
-    ...data, path: `/projects/${fileSlug(file)}/`, slug: fileSlug(file), language: 'en',
+  return Object.entries(projectFiles).map(([file, page]) => ({
+    ...page.frontmatter, path: `/projects/${fileSlug(file)}/`, slug: fileSlug(file), language: 'en',
+    excerpt: contentExcerpt(page.rawContent()),
   }));
 }
 
 export function aboutPages() {
-  const en = { ...englishAbout.frontmatter, path: '/about/', language: 'en' };
+  const en = { ...englishAbout.frontmatter, path: '/about/', language: 'en', excerpt: contentExcerpt(englishAbout.rawContent()) };
   const hu = text(hungarianAbout.frontmatter.title) && text(hungarianAbout.rawContent())
-    ? { ...hungarianAbout.frontmatter, path: '/hu/about/', language: 'hu', Content: hungarianAbout.Content }
+    ? { ...hungarianAbout.frontmatter, path: '/hu/about/', language: 'hu', Content: hungarianAbout.Content,
+      excerpt: contentExcerpt(hungarianAbout.rawContent()) }
     : undefined;
   const variants = { en: en.path, ...(hu && { hu: hu.path }) };
   const alternatesIndexed = bothIndexable(en.seo, hu?.seo);
@@ -53,9 +55,10 @@ export function aboutPages() {
 }
 
 export function articles() {
-  const english = Object.entries(englishFiles).map(([file, data]) => {
+  const english = Object.entries(englishFiles).map(([file, page]) => {
     const slug = fileSlug(file);
-    return { ...data, slug, path: `${blogPaths.en}${slug}/`, language: 'en', source: 'legacy' };
+    return { ...page.frontmatter, slug, path: `${blogPaths.en}${slug}/`, language: 'en', source: 'legacy',
+      excerpt: contentExcerpt(page.rawContent()) };
   });
   const hungarian = Object.entries(hungarianFiles).map(([file, page]) => {
     const slug = fileSlug(file);
@@ -65,7 +68,8 @@ export function articles() {
     const variants = original && !original.variants ? { en: original.path, hu: path } : undefined;
     const alternatesIndexed = bothIndexable(original?.seo, data.seo);
     if (variants) Object.assign(original, { variants, alternatesIndexed });
-    return { ...data, slug, path, language: 'hu', source: 'legacy', Content: page.Content, variants, alternatesIndexed };
+    return { ...data, slug, path, language: 'hu', source: 'legacy', Content: page.Content, variants, alternatesIndexed,
+      excerpt: contentExcerpt(page.rawContent()) };
   });
   const bilingual = Object.entries(bilingualFiles).flatMap(([file, data]) => {
     const slug = fileSlug(file);
@@ -74,7 +78,7 @@ export function articles() {
     return languages.map(language => ({
       ...data.general, ...data.media, ...data[language], slug, path: variants[language],
       language, source: 'bilingual', variants, alternatesIndexed: bothIndexable(data.en?.seo, data.hu?.seo),
-      excerpt: articleExcerpt(data[language].body),
+      excerpt: contentExcerpt(data[language].body),
     }));
   });
 

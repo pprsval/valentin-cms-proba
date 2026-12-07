@@ -2,6 +2,10 @@
 layout: ../layouts/About.astro
 title: About me
 cv: ""
+seo:
+  title: "About Valentin Peres | CAD Design Technician"
+  description: "Meet Valentin Peres, a design technician whose hands-on woodworking experience informs his CAD work in industrial piping, sheet metal, and window design."
+  image: /uploads/20260314_0031.jpg
 ---
 
 
@@ -19,4 +23,4 @@ My world is defined by active creation and what I call *grounded creativity*. By
 
 I tend to immerse myself in my work and often find myself thinking: why talk when you can create?
 
-This website is intended to balance that attitude. It is a place where I can share my [[work](https://pprsval.github.io/valentin-cms-proba/portfolio/)] and [[thoughts](https://pprsval.github.io/valentin-cms-proba/blog/)], open up to others, and connect with people.
+This website is intended to balance that attitude. It is a place where I can share my [[work](/portfolio/)] and [[thoughts](/blog/)], open up to others, and connect with people.

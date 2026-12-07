@@ -4,8 +4,8 @@ A szerkesztőben a mentés, az előnézet és a publikálás továbbra is a szok
 
 ## SEO-beállítások a szerkesztőben
 
-- **Oldalbeállítások → Website SEO**. Az oldal címe, leírása, szerzője, alapértelmezett megosztási képe és nyelve a `seo.json` fájlban van. A **Website URL** az éles kezdőlap teljes címe, GitHub Pages esetén az alkönyvtárral együtt. A Search Console mezőbe az ellenőrző meta tag `content` értékét kell beírni. A kód az éles főoldalon jelenik meg.
-- **Oldalbeállítások → Portfolio és Blog – SEO**, illetve az egyes projektek, About-változatok és cikkek **SEO Settings** csoportja. A cím, leírás és megosztási kép opcionális. Üres mezőnél az adott oldal adatai, majd a weboldal alapértékei lépnek életbe. Kikapcsolt **Search Engine Indexing** esetén az oldal `noindex` jelölést kap, és kimarad a sitemapből.
+- **Oldalbeállítások → Website SEO**. Az oldal címe, leírása, szerzője, alapértelmezett megosztási képe és nyelve a `seo.json` fájlban van. A **Website URL** az éles HTTPS-domain címe, `https://valentinperes.com/`. A Search Console mezőbe az ellenőrző meta tag `content` értékét kell beírni. A kód az éles főoldalon jelenik meg.
+- **Oldalbeállítások → Portfolio és Blog – SEO**, illetve az egyes projektek, About-változatok és cikkek **SEO Settings** csoportja. A cím, leírás és megosztási kép opcionális. Ha üresen hagyod őket, az oldal címe, leírása vagy nyelvének megfelelő szövegkivonata és borítóképe adja az alapot. Ezek hiányában az oldal nyelve és a weboldal alapértékei alapján készülnek a metaadatok. Kikapcsolt **Search Engine Indexing** esetén az oldal `noindex` jelölést kap, és kimarad a sitemapből.
 - A címlapi portré, a projekt- és cikkborítók és a galériaképek alternatív szövege a kép mellett szerkeszthető. A Markdown-képeké a képszintaxis szögletes zárójelébe kerül.
 
 ## Angol és magyar tartalom
@@ -17,9 +17,9 @@ A szerkesztőben a mentés, az előnézet és a publikálás továbbra is a szok
 
 ## Ellenőrzés és telepítés
 
-- `npm ci`, majd `npm run build`. A GitHub Pages változat helyi ellenőrzéséhez PowerShellben állítsd be a `$env:GITHUB_ACTIONS = 'true'` és `$env:GITHUB_REPOSITORY = 'pprsval/valentin-cms-proba'` változókat a build előtt. A GitHub Pages az éles oldal, a Netlify a pull requestek előnézete.
-- A build létrehozza a `sitemap.xml` és `robots.txt` fájlt. Az előnézeti buildek és az adminoldal `noindex` jelölést kapnak. GitHub Pages alkönyvtáras telepítésnél a projekt `robots.txt` fájlja a projekt alatt érhető el, a keresők viszont a domain gyökerében keresik a számukra mérvadó fájlt. A sitemap teljes URL-je a Search Console-ban közvetlenül megadható. Saját domain gyökerében a `robots.txt` a szokásos helyen lesz.
-- Saját domainre váltáskor a **Website URL** mezőt és a GitHub Pages domainbeállítását kell frissíteni. A build az éles URL útvonalából származtatja a GitHub Pages alkönyvtárát. A `SITE_BASE_PATH` környezeti változóval külön felülírható a kiszolgálás útvonala.
+- `npm ci`, majd `npm run build`. A GitHub Pages az éles oldalt, a Netlify a pull requestek előnézetét szolgálja ki. Mindkét build a gyökérútvonalat használja. A képek és letölthető fájlok a `/uploads/` útvonalra kerülnek.
+- Az éles sitemap a `https://valentinperes.com/sitemap.xml`, a keresőrobotok irányelvei a `https://valentinperes.com/robots.txt` címen érhetők el. A `CONTEXT=deploy-preview` környezetben az előnézeti oldalak `noindex` jelölést és üres sitemapet kapnak. A CMS mindkét környezetben `noindex` jelölést kap.
+- A GitHub Pages egyéni domainje a repository Pages beállításában szerepel. A Decap Turbo **Admin interface URLs** listájában az éles admin originje és a Netlify-előnézetekhez használt originminta szerepelhet.
 
 ## Érintett fájlok
 
