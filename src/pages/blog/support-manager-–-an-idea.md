@@ -18,7 +18,7 @@ We managed to make one entire workflow easier to follow and considerably simpler
 
 ![Support Manager - Plant 3D - Plugin ](../../uploads/001.png "Support Manager - Plant 3D - Plugin ")
 
-Although [Plant 3D's Orthographic drawing tools](https://www.autodesk.com/learn/ondemand/tutorial/orthographic-plan-views-in-plant-3d) was close to the workflow I had in mind, it was not quite enough. What my colleagues and I needed was the following:
+Although [Plant 3D's Orthographic drawing tools](https://www.autodesk.com/learn/ondemand/tutorial/orthographic-plan-views-in-plant-3d) were close to the workflow I had in mind, it was not quite enough. What my colleagues and I needed was the following:
 
 * Unique identification and organization of support assemblies.
 * Simple and centralized management of support data.
@@ -27,7 +27,7 @@ Although [Plant 3D's Orthographic drawing tools](https://www.autodesk.com/learn/
 * Assignment of pipe clamps and other fastening components to support assemblies.
 * Data validation and minimization of potential errors.
 * Automatic generation of 2D drawing views, with a separate DWG file for each support assembly.
-* Automatic generation of Bill of Materials (BOMs) and Pipe Holder tables.
+* Automatic generation of Bills of Materials (BOMs) and Pipe Holder tables.
 * Automatic placement of item balloons and dimensions.
 * Automatic preparation of drawing sheets and title blocks.
 * Data export to Excel.
