@@ -1,11 +1,11 @@
 ---
 import Section from './Section.astro';
 import { aboutPages } from '../lib/content.js';
-import { publicAsset } from '../lib/site.mjs';
+import { publicAsset, text } from '../lib/site.mjs';
 const { language = 'en' } = Astro.props;
 const page = aboutPages()[language];
 const pdf = publicAsset(page.cv);
-const description = page.description || (language === 'hu'
+const description = text(page.description) || page.excerpt || (language === 'hu'
   ? 'Peres Valentin bemutatkozása, szakmai tapasztalata és alkotói szemlélete.'
   : 'About Valentin Peres, a design technician working in industrial piping, sheet metal, and window and door design.');
 ---

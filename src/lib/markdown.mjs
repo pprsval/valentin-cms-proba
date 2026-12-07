@@ -1,18 +1,8 @@
-import { deploymentBase, website } from './site.mjs';
-
-const uploads = /^(?:\.\.\/|\.\/)*\/?uploads\//;
-const repository = process.env.GITHUB_REPOSITORY?.split('/');
-const legacy = repository && new URL(`https://${repository[0]}.github.io/${repository[1]}/`);
+import { publicAsset } from './site.mjs';
 
 function rewriteUrl(node) {
-  if (uploads.test(node.url)) {
-    return { ...node, url: node.url.replace(uploads, `${deploymentBase}/uploads/`) };
-  }
-  for (const root of [website, legacy]) {
-    if (root && node.url.startsWith(root.href)) {
-      return { ...node, url: `${deploymentBase}/${node.url.slice(root.href.length)}` };
-    }
-  }
+  const url = publicAsset(node.url);
+  if (url !== node.url) return { ...node, url };
 }
 
 export const markdownPlugins = [

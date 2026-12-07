@@ -2,17 +2,17 @@
 import SeoHead from './SeoHead.astro';
 import LanguageSwitch from './LanguageSwitch.astro';
 import LanguagePreference from './LanguagePreference.astro';
-import { aboutPages, articles, blogPaths, publicationDate } from '../lib/content.js';
-import { publicAsset, publicPath } from '../lib/site.mjs';
+import { aboutPages, articles, blogPaths, projects, publicationDate } from '../lib/content.js';
+import { publicAsset, publicPath, text } from '../lib/site.mjs';
 import '../styles/typography.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const route = Astro.url.pathname.slice(base.length).replace(/\/?$/, '/');
 const isProject = route.startsWith('/projects/');
 const slug = route.split('/').filter(Boolean).at(-1);
 const legacyAlias = !isProject && route.startsWith('/hu/') && !route.startsWith(blogPaths.hu);
-const article = Astro.props.article ?? (!isProject && articles().find(item =>
-  item.source === 'legacy' && (legacyAlias ? item.language === 'hu' && item.slug === slug : item.path === route)));
-const entry = article || Astro.props.frontmatter;
+const entry = (isProject ? projects().find(item => item.path === route) : Astro.props.article ?? articles().find(item =>
+  item.source === 'legacy' && (legacyAlias ? item.language === 'hu' && item.slug === slug : item.path === route)))
+  ?? Astro.props.frontmatter;
 const { title, cover, coverAlt = '', description, category, gallery = [], pdf, seo, variants } = entry;
 const language = entry.language ?? (route.startsWith('/hu/') ? 'hu' : 'en');
 const path = entry.path ?? route;
@@ -27,7 +27,7 @@ const alternateAbout = aboutPages().hu?.path;
 <!doctype html>
 <html lang={language}>
 <head><SeoHead {title} {path} {language} {cover} {coverAlt} {date} {breadcrumbs}
-  description={description || entry.excerpt} variants={legacyAlias ? undefined : variants} alternatesIndexed={entry.alternatesIndexed}
+  description={text(description) || entry.excerpt} variants={legacyAlias ? undefined : variants} alternatesIndexed={entry.alternatesIndexed}
   seo={legacyAlias ? { ...seo, indexing: false } : seo} kind={isProject ? 'project' : 'article'} /></head>
 <body class:list={[{project:isProject, 'blog-entry':!isProject}]}>
 <header class="masthead">

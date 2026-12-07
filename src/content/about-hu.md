@@ -1,5 +1,9 @@
 ---
 title: "Rólam "
+seo:
+  title: "Peres Valentin – CAD-tervezőtechnikus | Rólam"
+  description: "Peres Valentin tervezőtechnikusként ipari csővezetékekkel, lemezalkatrészekkel és nyílászárókkal foglalkozik. Szemléletét a gyakorlati asztalosmunka is alakította."
+  image: /uploads/20260314_0031.jpg
 ---
 Valentin vagyok, elsősorban tervezőtechnikus. Szakmai tapasztalataimat az ipari csővezetékek, a lemezalkatrészek és a nyílászárók tervezése során szereztem. E területek közös vonása a gyártásra és a megvalósíthatóságra összpontosító szemlélet. Pályafutásomat nyílászárók beszerelésével és asztalosmunkával kezdtem, így a tervezést megelőzően több évnyi gyakorlati tapasztalatot szereztem.
 
@@ -15,4 +19,4 @@ Az én világomat a tevékeny alkotás és az általam reálkreativitásnak neve
 
 Hajlamos vagyok belefeledkezni a munkába, és gyakran gondolom úgy: minek beszélni, amikor csinálni is lehet?
 
-Ez az oldal ezt a hozzáállást hivatott egyensúlyozni. Egy hely, ahol megoszthatom a [[munkáimat](https://pprsval.github.io/valentin-cms-proba/portfolio/)] és a [[gondolataimat](https://pprsval.github.io/valentin-cms-proba/blog/)], nyithatok mások felé, és nemcsak az alkotáson, hanem a kommunikáción keresztül is kapcsolatot teremthetek.
+Ez az oldal ezt a hozzáállást hivatott egyensúlyozni. Egy hely, ahol megoszthatom a [[munkáimat](/portfolio/)] és a [[gondolataimat](/hu/blog/)], nyithatok mások felé, és nemcsak az alkotáson, hanem a kommunikáción keresztül is kapcsolatot teremthetek.

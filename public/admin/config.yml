@@ -3,7 +3,7 @@ backend:
   turbo_site_id: 3f1a3281-fb7e-4c7d-810e-c4049cc91122
 publish_mode: editorial_workflow
 media_folder: public/uploads
-public_folder: ../../uploads
+public_folder: /uploads
 locale: hu
 collections:
   - name: projects
@@ -197,8 +197,8 @@ collections:
           - name: websiteUrl
             label: Website URL
             widget: string
-            pattern: ['^https?://[^\s]+$', 'Teljes HTTP(S) URL-t adj meg.']
-            hint: Az éles weboldal teljes kezdőcíme, GitHub Pages esetén az alkönyvtárral együtt.
+            pattern: ['^https://[a-zA-Z0-9.-]+/?$', 'Az éles HTTPS-domaint add meg, alkönyvtár nélkül.']
+            hint: A weboldal éles címe. Az oldal a domain gyökeréből érhető el.
           - {name: defaultLanguage, label: Default Language, widget: select, options: [{label: English, value: en}, {label: Magyar, value: hu}], default: en}
           - {name: googleVerification, label: Google Search Console Verification Code, widget: string, required: false}
       - name: page_seo

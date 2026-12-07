@@ -1,5 +1,17 @@
 {
-  "portfolio": {},
-  "blogEn": {},
-  "blogHu": {}
+  "portfolio": {
+    "title": "CAD Design Portfolio | Valentin Peres",
+    "description": "Explore Valentin Peres’s CAD projects, from a sheet metal touchscreen kiosk to a parametric timber window, with manufacturing drawings and product visuals.",
+    "image": "/uploads/hero3.png"
+  },
+  "blogEn": {
+    "title": "CAD Design & Technical Drafting Blog | Valentin Peres",
+    "description": "Valentin Peres’s English-language blog on CAD design, technical drafting, and creative exploration, with a focus on practical design decisions.",
+    "image": "/uploads/20260314_0031.jpg"
+  },
+  "blogHu": {
+    "title": "CAD-tervezés és műszaki rajz – Blog | Peres Valentin",
+    "description": "Peres Valentin magyar nyelvű blogja a CAD-tervezésről, műszaki rajzról és az alkotói kísérletezés gyakorlati kérdéseiről.",
+    "image": "/uploads/20260314_0031.jpg"
+  }
 }
