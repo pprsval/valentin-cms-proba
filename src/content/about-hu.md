@@ -5,15 +5,9 @@ seo:
   description: "Peres Valentin tervezőtechnikusként ipari csővezetékekkel, lemezalkatrészekkel és nyílászárókkal foglalkozik. Szemléletét a gyakorlati asztalosmunka is alakította."
   image: /uploads/20260314_0031.jpg
 ---
-Valentin vagyok, elsősorban tervezőtechnikus. Szakmai tapasztalataimat az ipari csővezetékek, a lemezalkatrészek és a nyílászárók tervezése során szereztem. E területek közös vonása a gyártásra és a megvalósíthatóságra összpontosító szemlélet. Pályafutásomat nyílászárók beszerelésével és asztalosmunkával kezdtem, így a tervezést megelőzően több évnyi gyakorlati tapasztalatot szereztem.
+Valentin vagyok, elsősorban tervezőtechnikus. Szakmai tapasztalataimat az ipari csővezetékek, lemezalkatrészek és nyílászárók tervezése során szereztem. E területek közös vonása a gyárthatóságra és a gyakorlati megvalósításra összpontosító szemlélet. Pályafutásomat nyílászárók szerelésével és asztalosmunkával kezdtem, így a tervezés előtt több évnyi gyakorlati tapasztalatot szereztem.
 
-Nap mint nap tervezőprogramokban dolgozom, 3D modelleket és gyártási dokumentációkat készítek, műszaki problémákat oldok meg és különféle megoldásokat fejlesztek, úgy a munkahelyemen, mint azon kívül.
-
-A munka komoly dolog. Izzadva alkotok, de éppen ez az, amit szeretek. A műszaki rajzok, a vektorgrafikák, a kézi alkotások és ezek kombinálása különösen érdekes számomra.
-
-A terepen töltött évek gyakorlatias szemléletet alakítottak ki bennem, a rajzolás iránti vonzalmam pedig arra ösztönöz, hogy ami funkcionális, az egyúttal szép is legyen.
-
-Az én világomat a tevékeny alkotás és az általam reálkreativitásnak nevezett szemlélet jellemzi. Olyan alkotói tevékenységet értek ez alatt, amelynek eredménye értelmes, érthető, hasznos és szép. Nem fontossági sorrendben – mindegyik az első helyen áll.
+Nap mint nap tervezőprogramokban dolgozom, 3D modelleket és gyártási dokumentációkat készítek, műszaki problémákat oldok meg és különféle megoldásokat fejlesztek, mind a munkahelyemen, mind azon kívül. Különösen érdekelnek a műszaki rajzok, a vektorgrafika, a szabadkézi alkotás és ezek ötvözésének lehetőségei.
 
 ### Erről az oldalról
 
