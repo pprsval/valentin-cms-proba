@@ -8,7 +8,7 @@ description: "What I found particularly fascinating was that when we started
   together like research partners. "
 cover: ../../uploads/g105.svg
 ---
-I started using AI to create simple [LISP ](https://help.autodesk.com/view/OARX/2022/ENU/?guid=GUID-49AAEA0E-C422-48C4-87F0-52FCA491BF2C)macros, and I must admit that I was genuinely surprised when I discovered the power of this technology. Without any programming background, I simply explained what kind of tool I needed—for example, a small LISP routine that draws circles according to predefined rules, or a Find and Replace tool for layer names. It created these and several other similar tools at my request. I later learned that this approach is called [vibe coding](https://www.ibm.com/think/topics/vibe-coding?_bhlid=a760061f2f512da8dfb21e632fb59673e2be1c6f&utm).
+I started using AI to create simple [LISP routines](https://help.autodesk.com/view/OARX/2022/ENU/?guid=GUID-49AAEA0E-C422-48C4-87F0-52FCA491BF2C), and I must admit that I was genuinely surprised when I discovered the power of this technology. Without any programming background, I simply explained what kind of tool I needed—for example, a small LISP routine that draws circles according to predefined rules, or a Find and Replace tool for layer names. It created these and several other similar tools at my request. I later learned that this approach is called [vibe coding](https://www.ibm.com/think/topics/vibe-coding?_bhlid=a760061f2f512da8dfb21e632fb59673e2be1c6f&utm).
 
 What I found particularly fascinating was that when we started developing something beyond LISP routines—the Support Manager—we worked together like research partners. I knew what I wanted, the AI explored the available possibilities and wrote the code, while I copied, pasted, built, loaded it using [NETLOAD](https://help.autodesk.com/view/ACD/2026/ENU/?caas=caas/documentation/ACD/2014/ENU/files/GUID-D954BCC1-C4F0-488B-8F60-1D02D68940E0-htm.html), and tested it. Of course, the first thing I asked was for help setting up the necessary [development environment](https://www.ibm.com/think/topics/integrated-development-environment).
 
@@ -18,7 +18,7 @@ We managed to make one entire workflow easier to follow and considerably simpler
 
 ![Support Manager - Plant 3D - Plugin ](../../uploads/001.png "Support Manager - Plant 3D - Plugin ")
 
-Although [Plant 3D's Ortho mode](https://www.autodesk.com/learn/ondemand/tutorial/orthographic-plan-views-in-plant-3d) was close to the workflow I had in mind, it was not quite enough. What my colleagues and I needed was the following:
+Although [Plant 3D's Orthographic drawing tools](https://www.autodesk.com/learn/ondemand/tutorial/orthographic-plan-views-in-plant-3d) was close to the workflow I had in mind, it was not quite enough. What my colleagues and I needed was the following:
 
 * Unique identification and organization of support assemblies.
 * Simple and centralized management of support data.
@@ -26,10 +26,11 @@ Although [Plant 3D's Ortho mode](https://www.autodesk.com/learn/ondemand/tutoria
 * Automatic calculation of structural weight.
 * Assignment of pipe clamps and other fastening components to support assemblies.
 * Data validation and minimization of potential errors.
-* Automatic generation of 2D technical views, with a separate DWG file for each support assembly.
-* Automatic generation of BOM (Bill of Materials) and Pipe Holder tables.
+* Automatic generation of 2D drawing views, with a separate DWG file for each support assembly.
+* Automatic generation of Bill of Materials (BOMs) and Pipe Holder tables.
 * Automatic placement of item balloons and dimensions.
-* Automatic preparation of drawing sheets and title blocks.Data export to Excel.
+* Automatic preparation of drawing sheets and title blocks.
+* Data export to Excel.
 
 ![Support Manager - 2D Views Export Settings](../../uploads/002.png "Support Manager - 2D Views Export Settings")
 
