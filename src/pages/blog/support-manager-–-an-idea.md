@@ -17,3 +17,20 @@ Few days went by without at least a small success that kept me motivated. Motiva
 We managed to make one entire workflow easier to follow and considerably simpler, while almost completely automating another. The idea behind Support Manager originated from the numerous repetitive manual tasks I performed while managing pipe support data and preparing 2D technical documentation.
 
 ![Support Manager - Plant 3D - Plugin ](../../uploads/001.png "Support Manager - Plant 3D - Plugin ")
+
+Although Plant 3D's Ortho mode was close to the workflow I had in mind, it was not quite enough. What my colleagues and I needed was the following:
+
+* Unique identification and organization of support assemblies.
+* Simple and centralized management of support data.
+* Automatic listing and retrieval of support assemblies.
+* Automatic calculation of structural weight.
+* Assignment of pipe clamps and other fastening components to support assemblies.
+* Data validation and minimization of potential errors.
+* Automatic generation of 2D technical views, with a separate DWG file for each support assembly.
+* Automatic generation of BOM (Bill of Materials) and Pipe Holder tables.
+* Automatic placement of item balloons and dimensions.
+* Automatic preparation of drawing sheets and title blocks.Data export to Excel.
+
+![Support Manager - 2D Views Export Settings](../../uploads/002.png "Support Manager - 2D Views Export Settings")
+
+Brick by brick, this application took shape—a seemingly simple multi-tool developed to meet our own practical needs.
