@@ -3,11 +3,12 @@ layout: ../../layouts/Entry.astro
 title: Wooden Window Shutters
 date: 2026-12-13
 category: Documentation
-description: >
-  Parametric design of exterior wooden window shutters, developed in Autodesk
-  Fusion as a complementary project to the IV78 Wooden Window.
+description: |-
+  Parametric design of exterior wooden window shutters in Autodesk Fusion.
 
-  In Progress...
+  Complementary to the IV78 Wooden Window project.
+
+  Status: In Progress
 cover: /uploads/wooden-window-shutters-02.png
 coverAlt: Parametric 3D CAD models of wooden window shutters designed in Autodesk Fusion.
 seo:
