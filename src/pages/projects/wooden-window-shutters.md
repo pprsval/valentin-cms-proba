@@ -9,7 +9,7 @@ description: |-
   Complementary to the IV78 Wooden Window project.
 
   Status: In Progress
-cover: /uploads/wooden-window-shutters-02.png
+cover: /uploads/wooden-window-shutters-parametric-cad-design.png
 coverAlt: Parametric 3D CAD models of wooden window shutters designed in Autodesk Fusion.
 seo:
   indexing: true
