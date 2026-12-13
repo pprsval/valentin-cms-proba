@@ -18,7 +18,7 @@ seo:
     documentation.
   image: /uploads/wooden-window-shutters-parametric-cad-design.jpg
 ---
-Parametric design of exterior wooden window shutters, developed in Autodesk Fusion as a complementary project to the IV78 Wooden Window.
+Parametric design of exterior wooden window shutters, developed in Autodesk Fusion as a complementary project to the [IV78 Wooden Window.](https://valentinperes.com/projects/iv78-wooden-window/)
 
 The project explores adaptable geometry, wooden frame construction, louvre configuration, hardware integration and manufacturing documentation.
 
