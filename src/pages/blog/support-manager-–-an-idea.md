@@ -7,6 +7,10 @@ description: "What I found particularly fascinating was that when we started
   developing something beyond LISP routines—the Support Manager—we worked
   together like research partners. "
 cover: ../../uploads/g105.svg
+seo:
+  title: Support Manager for AutoCAD Plant 3D | Valentin Peres
+  description: How a custom AutoCAD Plant 3D tool organizes pipe supports and
+    automates weight calculations, bills of materials, and 2D assembly drawings.
 ---
 I started using AI to create simple [LISP routines](https://help.autodesk.com/view/OARX/2022/ENU/?guid=GUID-49AAEA0E-C422-48C4-87F0-52FCA491BF2C), and I must admit that I was genuinely surprised when I discovered the power of this technology. Without any programming background, I simply explained what kind of tool I needed—for example, a small LISP routine that draws circles according to predefined rules, or a Find and Replace tool for layer names. It created these and several other similar tools at my request. I later learned that this approach is called [vibe coding](https://www.ibm.com/think/topics/vibe-coding?_bhlid=a760061f2f512da8dfb21e632fb59673e2be1c6f&utm).
 
