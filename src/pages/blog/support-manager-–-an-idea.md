@@ -16,8 +16,6 @@ I started using AI to create simple [LISP routines](https://help.autodesk.com/vi
 
 What I found particularly fascinating was that when we started developing something beyond LISP routines—the Support Manager—we worked together like research partners. I knew what I wanted, the AI explored the available possibilities and wrote the code, while I copied, pasted, built, loaded it using [NETLOAD](https://help.autodesk.com/view/ACD/2026/ENU/?caas=caas/documentation/ACD/2014/ENU/files/GUID-D954BCC1-C4F0-488B-8F60-1D02D68940E0-htm.html), and tested it. Of course, the first thing I asked was for help setting up the necessary [development environment](https://www.ibm.com/think/topics/integrated-development-environment).
 
-Few days went by without at least a small success that kept me motivated. Motivation is essential for such meticulous, research-intensive and sometimes tedious work.
-
 We managed to make one entire workflow easier to follow and considerably simpler, while almost completely automating another. The idea behind Support Manager originated from the numerous repetitive manual tasks I performed while managing pipe support data and preparing 2D technical documentation.
 
 ![Support Manager - Plant 3D - Plugin ](../../uploads/001.png "Support Manager - Plant 3D - Plugin ")
